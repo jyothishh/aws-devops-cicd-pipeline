@@ -4,10 +4,14 @@ pipeline {
     environment {
         IMAGE_NAME = 'aws-devops-app'
         IMAGE_TAG = 'latest'
+	AWS_REGION = 'ap-southeast-2'
+	AWS_ACCOUNT_ID = '527159818173'
+	ECR_REGISTRY = '527159818173.dkr.ecr.ap-southeast-2.amazonaws.com'
+	ECR_REPOSITORY = 'aws-devops-app'
+
     }
 
-    stages {
-
+    stages {	
         stage('Checkout') {
             steps {
                 git branch: 'main',
@@ -43,6 +47,30 @@ pipeline {
                 '''
             }
         }
+	stage('Push Docker Image to ECR') {
+    steps {
+        echo 'Authenticating Docker with Amazon ECR...'
+
+        sh '''
+            aws ecr get-login-password --region $AWS_REGION | \
+            docker login --username AWS --password-stdin $ECR_REGISTRY
+        '''
+
+        echo 'Tagging Docker image for ECR...'
+
+        sh '''
+            docker tag ${IMAGE_NAME}:${IMAGE_TAG} \
+            ${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}
+        '''
+
+        echo 'Pushing Docker image to Amazon ECR...'
+
+        sh '''
+            docker push \
+            ${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}
+        '''
+    }
+}
     }
 
     post {
