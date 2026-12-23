@@ -124,6 +124,90 @@ The primary objective is to demonstrate practical experience with CI/CD automati
 
 The CloudWatch Agent was not installed; monitoring uses available EC2 basic metrics.
 
+## Project Screenshots
+
+The following screenshots provide evidence of the project's implementation and successful deployment.
+
+<details>
+<summary><b>1. Application and Docker</b></summary>
+
+![Application Source Code](screenshots/application-source-code.png.png)
+
+![Dockerfile](screenshots/dockerfile.png.png)
+
+![Docker Image Build](screenshots/docker-image-build.png.png)
+
+![Running Container](screenshots/running-container.png.png)
+
+![Application in Browser](screenshots/application-browser.png.png)
+
+</details>
+
+<details>
+<summary><b>2. Git and GitHub Integration</b></summary>
+
+![Git Initialization](screenshots/git-initialization.png.png)
+
+![Git Configuration](screenshots/git-configuration.png.png)
+
+![Git Initial Commit](screenshots/git-initial-commit.png.png)
+
+![Git Diff](screenshots/git-diff.png.png)
+
+![GitHub Repository](screenshots/github-repository-access.png.png)
+
+![GitHub Remote Connection](screenshots/github-remote-connection.png.png)
+
+![GitHub Project Files](screenshots/github-project-files.png.png)
+
+![GitHub Version Update](screenshots/github-version-update.png.png)
+
+![GitHub Webhook Configuration](screenshots/github-webhook-configuration.png.png)
+
+</details>
+
+<details>
+<summary><b>3. Jenkins CI/CD Pipeline</b></summary>
+
+![Jenkins Plugins](screenshots/jenkins-installed-plugins.png.png)
+
+![Jenkins SCM Configuration](screenshots/jenkins-github-scm-configuration.png.png)
+
+![Jenkins Pipeline Execution](screenshots/jenkins-pipeline-execution.png.png)
+
+![Jenkins Pipeline Success](screenshots/jenkins-pipeline-success.png.png)
+
+![Jenkins Pipeline Execution Success](screenshots/jenkins-pipeline-execution-success.png.png)
+
+</details>
+
+<details>
+<summary><b>4. Amazon ECR Integration</b></summary>
+
+![ECR Repository](screenshots/aws-ecr-repository.png.png)
+
+![Docker ECR Authentication](screenshots/docker-ecr-authentication.png.png)
+
+![Jenkins Automated ECR Push](screenshots/jenkins-automated-ecr-push.png.png)
+
+</details>
+
+<details>
+<summary><b>5. Kubernetes Deployment</b></summary>
+
+![K3s Cluster Ready](screenshots/-k3s-cluster-ready.png.png)
+
+![CI/CD Live Application](screenshots/cicd-live-application.png.png)
+
+</details>
+
+<details>
+<summary><b>6. Terraform Infrastructure as Code</b></summary>
+
+![Terraform Configuration on GitHub](screenshots/terraform-configuration-pushed-github.png.png)
+
+</details>
+
 ## Jenkins Pipeline Stages
 
 The Jenkinsfile automates the following stages:
